@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Override</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: #1e1e1e !important;
+        color: #d4d4d4 !important;
+      }
+
+      body {
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        width: 420px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        background: #252526;
+        border-bottom: 1px solid #3e3e42;
+      }
+
+      header h1 {
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      #toggle-btn {
+        padding: 5px 14px;
+        border: none;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+
+      #toggle-btn.off {
+        background: #0e7a0d;
+        color: #fff;
+      }
+
+      #toggle-btn.on {
+        background: #a12525;
+        color: #fff;
+      }
+
+      #status {
+        font-size: 11px;
+        padding: 6px 14px;
+        background: #2d2d2d;
+        color: #bbb;
+      }
+
+      #status span {
+        color: #4ec9b0;
+        font-weight: 600;
+      }
+
+      #patterns-list {
+        padding: 8px 10px;
+      }
+
+      .pattern-row {
+        display: grid;
+        grid-template-columns: 1fr auto auto auto;
+        grid-template-rows: auto auto;
+        gap: 4px 5px;
+        align-items: center;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #2a2a2a;
+      }
+
+      /* from input: row 1, col 1 */
+      .pattern-row input[data-field="from"] {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      /* to input: row 2, spans all columns */
+      .pattern-row input[data-field="to"] {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      /* controls: row 1, cols 2-4 */
+      .pattern-row input[data-field="enabled"] {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .pattern-row button[data-field="isRegex"] {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .pattern-row .btn-del {
+        grid-column: 4;
+        grid-row: 1;
+      }
+
+      .pattern-row input[type="text"] {
+        background: #2d2d2d;
+        border: 1px solid #3e3e42;
+        border-radius: 3px;
+        color: #d4d4d4;
+        font-size: 11px;
+        padding: 4px 6px;
+        width: 100%;
+        font-family: monospace;
+      }
+
+      .pattern-row input[type="text"]:focus {
+        outline: none;
+        border-color: #007acc;
+      }
+
+      .pattern-row input[type="text"]::placeholder {
+        color: #999;
+      }
+
+      .pattern-row input[type="text"].invalid {
+        border-color: #f44747;
+      }
+
+      .pattern-row input[type="checkbox"] {
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+        accent-color: #0e7a0d;
+      }
+
+      .btn-del {
+        background: none;
+        border: none;
+        color: #ccc;
+        cursor: pointer;
+        font-size: 15px;
+        line-height: 1;
+        padding: 0 3px;
+      }
+
+      .btn-del:hover {
+        color: #f44747;
+      }
+
+      .btn-mode {
+        background: none;
+        border: 1px solid #3e3e42;
+        border-radius: 3px;
+        color: #ccc;
+        cursor: pointer;
+        font-size: 10px;
+        font-family: monospace;
+        font-weight: 700;
+        padding: 2px 4px;
+        white-space: nowrap;
+      }
+
+      .btn-mode:hover {
+        border-color: #888;
+        color: #ccc;
+      }
+
+      .btn-mode.active {
+        border-color: #007acc;
+        color: #007acc;
+        background: #1a3a52;
+      }
+
+      .labels {
+        display: flex;
+        gap: 6px;
+        padding: 8px 10px 4px;
+        font-size: 10px;
+        color: #ccc;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .labels .lbl-from { flex: 1; }
+      .labels .lbl-to   { color: #888; font-size: 9px; align-self: center; }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px 10px;
+        border-top: 1px solid #3e3e42;
+      }
+
+      #add-btn {
+        background: none;
+        border: 1px solid #3e3e42;
+        border-radius: 3px;
+        color: #bbb;
+        cursor: pointer;
+        font-size: 12px;
+        padding: 4px 10px;
+      }
+
+      #add-btn:hover {
+        border-color: #007acc;
+        color: #007acc;
+      }
+
+      #save-btn {
+        background: #007acc;
+        border: none;
+        border-radius: 3px;
+        color: #fff;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 14px;
+      }
+
+      #save-btn:hover {
+        background: #005f9e;
+      }
+
+      #save-btn:disabled {
+        background: #3e3e42;
+        color: #999;
+        cursor: default;
+      }
+
+      #save-status {
+        font-size: 11px;
+        color: #4ec9b0;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      #save-status.visible {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Content Override</h1>
+      <button id="toggle-btn" class="off">Enable</button>
+    </header>
+
+    <div id="status">Current tab: <span id="tab-status">inactive</span></div>
+
+    <div class="labels">
+      <span class="lbl-from">Source URL &rarr; Target URL</span>
+      <span class="lbl-to" title="Mode: glob (*) or regex">.*</span>
+    </div>
+
+    <div id="patterns-list"></div>
+
+    <footer>
+      <button id="add-btn">+ Add</button>
+      <span id="save-status">Saved</span>
+      <button id="save-btn">Save</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
